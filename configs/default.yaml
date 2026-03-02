@@ -1,0 +1,51 @@
+seed: 42
+
+paths:
+  data_root: "../malimg_dataset"
+  output_dir: "./outputs"
+  checkpoints_dir: "./checkpoints"
+
+training:
+  num_workers: 4
+  batch_size: 32
+  img_size: 224
+  epochs_effb0: 40
+  epochs_custom_cnn: 50
+  epochs_specialist: 50
+  epochs_mlp: 20
+  lr_effb0: 0.0005
+  lr_custom_cnn: 0.001
+  lr_specialist: 0.0005
+  lr_mlp: 0.001
+  weight_decay: 0.00001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+
+specialist:
+  target_class: "C2LOP.P"
+  use_bce_on_target_logit: true
+  train_limit_target: 131
+  train_limit_other: 5
+  val_limit_other: 1
+
+stacking:
+  use_val_for_stacking: true
+  split_ratio: 0.2
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: false
+  rotation_degrees: 10
+  random_resized_crop: true
+  random_erasing: false
+  color_jitter: false
+
+mlp:
+  hidden_dim: 256
+  dropout: 0.2
+
+logging:
+  save_confusion_matrices: true
+  save_curves: true
+  save_metrics_csv: true

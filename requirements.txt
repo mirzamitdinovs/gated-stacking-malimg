@@ -1,0 +1,16 @@
+# Core
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+pyyaml
+
+# Deep learning
+torch
+torchvision
+timm
+
+# Optional
+opencv-python
